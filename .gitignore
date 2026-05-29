@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+
+.codex_knowledge/
+knowledge_uploads/
+
+Document_Save/**
+!Document_Save/
+!Document_Save/**/
+!Document_Save/**/.gitkeep
+
+Index_Data/**
+!Index_Data/
+!Index_Data/texts/
+!Index_Data/.gitkeep
+!Index_Data/texts/.gitkeep

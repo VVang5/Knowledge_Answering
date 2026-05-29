@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地文档知识库</title>
+  <link rel="stylesheet" href="styles.css?v=20260529-5">
+</head>
+<body>
+  <main class="shell">
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <h1>本地文档知识库</h1>
+          <p id="statusText">正在读取知识库状态...</p>
+        </div>
+        <button id="reindexBtn" class="icon-button" title="更新文档索引" aria-label="更新文档索引">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <section class="ask-panel" aria-label="文档问答">
+        <form id="askForm" class="ask-form">
+          <textarea id="questionInput" rows="4" placeholder="输入你的问题，例如：怎么重置管理员密码？"></textarea>
+          <div class="form-row">
+            <label class="toggle">
+              <input id="strictToggle" type="checkbox" checked>
+              <span>严格匹配文档</span>
+            </label>
+            <button id="kylinScopeBtn" class="scope-button" type="button" aria-pressed="false">官方文档</button>
+            <button id="askBtn" type="button">提问</button>
+          </div>
+        </form>
+        <article id="answerBox" class="answer empty">
+          <p>答案会显示在这里，并附带来源片段。</p>
+        </article>
+      </section>
+    </section>
+
+    <aside class="side-panel" aria-label="知识库维护">
+      <section>
+        <h2>增加文档</h2>
+        <form id="uploadForm" class="upload-form">
+          <fieldset class="upload-targets">
+            <legend>保存到</legend>
+            <label>
+              <input type="radio" name="uploadDestination" value="other" checked>
+              <span>其他文档</span>
+            </label>
+            <label>
+              <input type="radio" name="uploadDestination" value="official">
+              <span>官方文档</span>
+            </label>
+          </fieldset>
+          <input id="fileInput" type="file" multiple>
+          <button id="uploadBtn" type="submit">上传并索引</button>
+        </form>
+        <p class="hint">上传文件会按选择保存到 Document_Save/Document_other 或 Document_Save/Document_official。</p>
+        <button id="refreshDocsBtn" class="secondary-button" type="button">更新文档索引</button>
+        <p class="hint">手动把文档复制到 Document_Save 后，点击这里让网页重新读取。官方文档按钮开启时只检索 Document_Save/Document_official。</p>
+      </section>
+
+      <section>
+        <h2>来源</h2>
+        <div id="sourcesBox" class="sources empty">还没有来源。</div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js?v=20260529-6"></script>
+</body>
+</html>
